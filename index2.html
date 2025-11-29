@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">Connexion - Ma Boutique Élégante</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #C77DFF;
+            --secondary-color: #F3D1F4;
+            --accent-color: #B983FF;
+            --bg-general: #F8F7FB;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --white: #FFFFFF;
+            --gradient-purple-pink: linear-gradient(135deg, #C77DFF 0%, #F3D1F4 100%);
+            --shadow-light: 0 4px 15px rgba(199, 125, 255, 0.1);
+            --shadow-medium: 0 8px 25px rgba(199, 125, 255, 0.15);
+            --shadow-heavy: 0 12px 35px rgba(199, 125, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Particules animées en arrière-plan */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sélecteur de langue */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 8px 16px;
+            box-shadow: var(--shadow-medium);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .language-icon {
+            font-size: 1.2rem;
+        }
+
+        .language-select {
+            background: transparent;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            outline: none;
+            padding: 4px 8px;
+        }
+
+        .language-select option {
+            background: white;
+            color: var(--text-primary);
+        }
+
+        /* Container principal */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo et titre */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: var(--gradient-purple-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: var(--shadow-heavy);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient-purple-pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .brand-tagline {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Onglets Connexion/Inscription */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: var(--bg-general);
+            padding: 5px;
+            border-radius: 15px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            border: none;
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .tab.active {
+            background: var(--gradient-purple-pink);
+            color: white;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Formulaires */
+        .form-container {
+            position: relative;
+        }
+
+        .form {
+            display: none;
+            animation: fadeInForm 0.5s ease;
+        }
+
+        .form.active {
+            display: block;
+        }
+
+        @keyframes fadeInForm {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 45px 15px 15px;
+            border: 2px solid rgba(199, 125, 255, 0.2);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(199, 125, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .input-icon:hover {
+            color: var(--primary-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Indicateur de force du mot de passe */
+        .password-strength {
+            margin-top: 8px;
+            display: none;
+        }
+
+        .password-strength.active {
+            display: block;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .strength-fill.weak {
+            width: 33%;
+            background: #f44336;
+        }
+
+        .strength-fill.medium {
+            width: 66%;
+            background: #FF9800;
+        }
+
+        .strength-fill.strong {
+            width: 100%;
+            background: #4CAF50;
+        }
+
+        .strength-text {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Case à cocher */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .checkbox-group label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        /* Bouton de soumission */
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient-purple-pink);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-submit:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .btn-submit.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin: -10px 0 0 -10px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Lien "Mot de passe oublié" */
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        /* Messages d'erreur/succès */
+        .message {
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            animation: slideDown 0.3s ease;
+            display: none;
+        }
+
+        .message.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.error {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 4px solid #f44336;
+            color: #f44336;
+        }
+
+        .message.success {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid #4CAF50;
+            color: #4CAF50;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .login-card {
+                padding: 40px 25px;
+                border-radius: 20px;
+            }
+
+            .brand-name {
+                font-size: 1.5rem;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+
+            .language-selector {
+                top: 10px;
+                right: 10px;
+                padding: 6px 12px;
+            }
+
+            .language-select {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Animation de succès */
+        .success-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(199, 125, 255, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-animation.active {
+            display: flex;
+        }
+
+        .success-content {
+            text-align: center;
+            color: white;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .success-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease 0.3s both;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sélecteur de langue -->
+    <div class="language-selector">
+        <span class="language-icon">🌐</span>
+        <select class="language-select" id="languageSelect">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+        </select>
+    </div>
+
+    <!-- Particules d'arrière-plan -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Container de connexion -->
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo et titre -->
+            <div class="logo-section">
+                <div class="logo">👗</div>
+                <h1 class="brand-name" data-i18n="brand_name">Ma Boutique Élégante</h1>
+                <p class="brand-tagline" data-i18n="brand_tagline">Élégance et style à votre portée</p>
+            </div>
+
+            <!-- Message de feedback -->
+            <div class="message" id="message"></div>
+
+            <!-- Onglets -->
+            <div class="tabs">
+                <button class="tab active" data-tab="login" data-i18n="tab_login">Connexion</button>
+                <button class="tab" data-tab="signup" data-i18n="tab_signup">Inscription</button>
+            </div>
+
+            <!-- Formulaire de connexion -->
+            <form class="form active" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="label_username">Nom d'utilisateur</label>
+                    <div class="input-wrapper">
+                        <input type="text" class="form-input" id="loginUsername" data-i18n-placeholder="placeholder_username" required>
+                        <span class="input-icon">👤</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="label_password">Mot de passe</label>
+                    <div class="input-wrapper">
+                        <input type="password" class="form-input" id="loginPassword" data-i18n-placeholder="placeholder_password" required>
+                        <span class="input-icon" onclick="togglePassword('loginPassword', this)">👁️</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe" data-i18n="remember_me">Se souvenir de moi</label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span data-i18n="btn_login">Se connecter</span>
+                </button>
+
+                <div class="forgot-password">
+                    <a href="#" onclick="afficherMessage(translations[currentLanguage].forgot_password_message, 'success'); return false;" data-i18n="forgot_password">Mot de passe oublié ?</a>
+                </div>
+            </form>
+
+            <!-- Formulaire d'inscription -->
+            <form class="form" id="signupForm">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="label_username">Nom d'utilisateur</label>
+                    <div class="input-wrapper">
+                        <input type="text" class="form-input" id="signupUsername" data-i18n-placeholder="placeholder_choose_username" required minlength="3">
+                        <span class="input-icon">👤</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="label_email">Email</label>
+                    <div class="input-wrapper">
+                        <input type="email" class="form-input" id="signupEmail" data-i18n-placeholder="placeholder_email" required>
+                        <span class="input-icon">📧</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="label_password">Mot de passe</label>
+                    <div class="input-wrapper">
+                        <input type="password" class="form-input" id="signupPassword" data-i18n-placeholder="placeholder_create_password" required minlength="6">
+                        <span class="input-icon" onclick="togglePassword('signupPassword', this)">👁️</span>
+                    </div>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <span class="strength-text" id="strengthText"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="label_confirm_password">Confirmer le mot de passe</label>
+                    <div class="input-wrapper">
+                        <input type="password" class="form-input" id="signupPasswordConfirm" data-i18n-placeholder="placeholder_confirm_password" required>
+                        <span class="input-icon" onclick="togglePassword('signupPasswordConfirm', this)">👁️</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="acceptTerms" required>
+                    <label for="acceptTerms" data-i18n="accept_terms">J'accepte les conditions d'utilisation</label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span data-i18n="btn_signup">Créer mon compte</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Animation de succès -->
+    <div class="success-animation" id="successAnimation">
+        <div class="success-content">
+            <div class="success-icon">✨</div>
+            <div class="success-text" data-i18n="success_message">Connexion réussie !</div>
+        </div>
+    </div>
+
+    <script>
+        // Système de traduction multilingue
+        const translations = {
+            fr: {
+                page_title: "Connexion - Ma Boutique Élégante",
+                brand_name: "Ma Boutique Élégante",
+                brand_tagline: "Élégance et style à votre portée",
+                tab_login: "Connexion",
+                tab_signup: "Inscription",
+                label_username: "Nom d'utilisateur",
+                label_email: "Email",
+                label_password: "Mot de passe",
+                label_confirm_password: "Confirmer le mot de passe",
+                placeholder_username: "Entrez votre nom d'utilisateur",
+                placeholder_choose_username: "Choisissez un nom d'utilisateur",
+                placeholder_email: "votre@email.com",
+                placeholder_password: "Entrez votre mot de passe",
+                placeholder_create_password: "Créez un mot de passe fort",
+                placeholder_confirm_password: "Confirmez votre mot de passe",
+                remember_me: "Se souvenir de moi",
+                forgot_password: "Mot de passe oublié ?",
+                forgot_password_message: "Fonctionnalité bientôt disponible 📧",
+                accept_terms: "J'accepte les conditions d'utilisation",
+                btn_login: "Se connecter",
+                btn_signup: "Créer mon compte",
+                success_message: "Connexion réussie !",
+                error_login: "Nom d'utilisateur ou mot de passe incorrect",
+                error_username_length: "Le nom d'utilisateur doit contenir au moins 3 caractères",
+                error_password_length: "Le mot de passe doit contenir au moins 6 caractères",
+                error_password_mismatch: "Les mots de passe ne correspondent pas",
+                error_terms: "Vous devez accepter les conditions d'utilisation",
+                error_username_exists: "Ce nom d'utilisateur existe déjà",
+                error_email_exists: "Cet email est déjà utilisé",
+                success_signup: "Compte créé avec succès ! Vous pouvez vous connecter",
+                strength_weak: "❌ Faible",
+                strength_medium: "⚠️ Moyen",
+                strength_strong: "✅ Fort"
+            },
+            en: {
+                page_title: "Login - My Elegant Shop",
+                brand_name: "My Elegant Shop",
+                brand_tagline: "Elegance and style within reach",
+                tab_login: "Login",
+                tab_signup: "Sign Up",
+                label_username: "Username",
+                label_email: "Email",
+                label_password: "Password",
+                label_confirm_password: "Confirm Password",
+                placeholder_username: "Enter your username",
+                placeholder_choose_username: "Choose a username",
+                placeholder_email: "your@email.com",
+                placeholder_password: "Enter your password",
+                placeholder_create_password: "Create a strong password",
+                placeholder_confirm_password: "Confirm your password",
+                remember_me: "Remember me",
+                forgot_password: "Forgot password?",
+                forgot_password_message: "Feature coming soon 📧",
+                accept_terms: "I accept the terms of use",
+                btn_login: "Log In",
+                btn_signup: "Create Account",
+                success_message: "Login successful!",
+                error_login: "Invalid username or password",
+                error_username_length: "Username must be at least 3 characters",
+                error_password_length: "Password must be at least 6 characters",
+                error_password_mismatch: "Passwords don't match",
+                error_terms: "You must accept the terms of use",
+                error_username_exists: "This username already exists",
+                error_email_exists: "This email is already in use",
+                success_signup: "Account created successfully! You can now log in",
+                strength_weak: "❌ Weak",
+                strength_medium: "⚠️ Medium",
+                strength_strong: "✅ Strong"
+            },
+            es: {
+                page_title: "Inicio de sesión - Mi Tienda Elegante",
+                brand_name: "Mi Tienda Elegante",
+                brand_tagline: "Elegancia y estilo a tu alcance",
+                tab_login: "Iniciar sesión",
+                tab_signup: "Registrarse",
+                label_username: "Nombre de usuario",
+                label_email: "Correo electrónico",
+                label_password: "Contraseña",
+                label_confirm_password: "Confirmar contraseña",
+                placeholder_username: "Ingrese su nombre de usuario",
+                placeholder_choose_username: "Elija un nombre de usuario",
+                placeholder_email: "su@correo.com",
+                placeholder_password: "Ingrese su contraseña",
+                placeholder_create_password: "Cree una contraseña segura",
+                placeholder_confirm_password: "Confirme su contraseña",
+                remember_me: "Recuérdame",
+                forgot_password: "¿Olvidó su contraseña?",
+                forgot_password_message: "Función disponible pronto 📧",
+                accept_terms: "Acepto los términos de uso",
+                btn_login: "Iniciar sesión",
+                btn_signup: "Crear cuenta",
+                success_message: "¡Inicio de sesión exitoso!",
+                error_login: "Nombre de usuario o contraseña incorrectos",
+                error_username_length: "El nombre de usuario debe tener al menos 3 caracteres",
+                error_password_length: "La contraseña debe tener al menos 6 caracteres",
+                error_password_mismatch: "Las contraseñas no coinciden",
+                error_terms: "Debe aceptar los términos de uso",
+                error_username_exists: "Este nombre de usuario ya existe",
+                error_email_exists: "Este correo electrónico ya está en uso",
+                success_signup: "¡Cuenta creada con éxito! Ya puede iniciar sesión",
+                strength_weak: "❌ Débil",
+                strength_medium: "⚠️ Media",
+                strength_strong: "✅ Fuerte"
+            },
+            de: {
+                page_title: "Anmeldung - Mein Eleganter Laden",
+                brand_name: "Mein Eleganter Laden",
+                brand_tagline: "Eleganz und Stil in Reichweite",
+                tab_login: "Anmelden",
+                tab_signup: "Registrieren",
+                label_username: "Benutzername",
+                label_email: "E-Mail",
+                label_password: "Passwort",
+                label_confirm_password: "Passwort bestätigen",
+                placeholder_username: "Geben Sie Ihren Benutzernamen ein",
+                placeholder_choose_username: "Wählen Sie einen Benutzernamen",
+                placeholder_email: "ihre@email.com",
+                placeholder_password: "Geben Sie Ihr Passwort ein",
+                placeholder_create_password: "Erstellen Sie ein sicheres Passwort",
+                placeholder_confirm_password: "Bestätigen Sie Ihr Passwort",
+                remember_me: "Angemeldet bleiben",
+                forgot_password: "Passwort vergessen?",
+                forgot_password_message: "Funktion bald verfügbar 📧",
+                accept_terms: "Ich akzeptiere die Nutzungsbedingungen",
+                btn_login: "Anmelden",
+                btn_signup: "Konto erstellen",
+                success_message: "Anmeldung erfolgreich!",
+                error_login: "Ungültiger Benutzername oder Passwort",
+                error_username_length: "Benutzername muss mindestens 3 Zeichen lang sein",
+                error_password_length: "Passwort muss mindestens 6 Zeichen lang sein",
+                error_password_mismatch: "Passwörter stimmen nicht überein",
+                error_terms: "Sie müssen die Nutzungsbedingungen akzeptieren",
+                error_username_exists: "Dieser Benutzername existiert bereits",
+                error_email_exists: "Diese E-Mail wird bereits verwendet",
+                success_signup: "Konto erfolgreich erstellt! Sie können sich jetzt anmelden",
+                strength_weak: "❌ Schwach",
+                strength_medium: "⚠️ Mittel",
+                strength_strong: "✅ Stark"
+            }
+        };
+
+        let currentLanguage = localStorage.getItem('language') || 'fr';
+
+        // Fonction pour changer la langue
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('language', lang);
+            document.documentElement.lang = lang;
+            applyTranslations();
+        }
+
+        // Appliquer les traductions
+        function applyTranslations() {
+            // Titre de la page
+            document.title = translations[currentLanguage].page_title;
+
+            // Éléments avec data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(elementdocument.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLanguage][key]) {
+                    element.textContent = translations[currentLanguage][key];
+                }
+            });
+
+            // Placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[currentLanguage][key]) {
+                    element.placeholder = translations[currentLanguage][key];
+                }
+            });
+        }
+
+        // Initialiser le sélecteur de langue
+        document.addEventListener('DOMContentLoaded', () => {
+            const languageSelect = document.getElementById('languageSelect');
+            languageSelect.value = currentLanguage;
+            applyTranslations();
+
+            languageSelect.addEventListener('change', (e) => {
+                changeLanguage(e.target.value);
+            });
+        });
+
+        // Générer les particules
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particles.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Gestion des onglets
+        const tabs = document.querySelectorAll('.tab');
+        const forms = document.querySelectorAll('.form');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.dataset.tab;
+                
+                // Retirer classe active
+                tabs.forEach(t => t.classList.remove('active'));
+                forms.forEach(f => f.classList.remove('active'));
+                
+                // Ajouter classe active
+                tab.classList.add('active');
+                document.getElementById(targetTab === 'login' ? 'loginForm' : 'signupForm').classList.add('active');
+                
+                // Masquer message
+                document.getElementById('message').classList.remove('active');
+            });
+        });
+
+        // Toggle mot de passe
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                icon.textContent = '👁️';
+            }
+        }
+
+        // Indicateur de force du mot de passe
+        const signupPassword = document.getElementById('signupPassword');
+        const strengthIndicator = document.getElementById('passwordStrength');
+        const strengthFill = document.getElementById('strengthFill');
+        const strengthText = document.getElementById('strengthText');
+
+        signupPassword.addEventListener('input', () => {
+            const password = signupPassword.value;
+            
+            if (password.length === 0) {
+                strengthIndicator.classList.remove('active');
+                return;
+            }
+            
+            strengthIndicator.classList.add('active');
+            
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^a-zA-Z\d]/.test(password)) strength++;
+            
+            strengthFill.className = 'strength-fill';
+            
+            if (strength <= 2) {
+                strengthFill.classList.add('weak');
+                strengthText.textContent = translations[currentLanguage].strength_weak;
+                strengthText.style.color = '#f44336';
+            } else if (strength <= 4) {
+                strengthFill.classList.add('medium');
+                strengthText.textContent = translations[currentLanguage].strength_medium;
+                strengthText.style.color = '#FF9800';
+            } else {
+                strengthFill.classList.add('strong');
+                strengthText.textContent = translations[currentLanguage].strength_strong;
+                strengthText.style.color = '#4CAF50';
+            }
+        });
+
+        // Afficher message
+        function afficherMessage(texte, type) {
+            const message = document.getElementById('message');
+            message.textContent = texte;
+            message.className = `message ${type} active`;
+            
+            setTimeout(() => {
+                message.classList.remove('active');
+            }, 4000);
+        }
+
+        // Formulaire de connexion
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            // Récupérer les utilisateurs enregistrés
+            const users = JSON.parse(localStorage.getItem('boutique_users') || '[]');
+            
+            // Vérifier si l'utilisateur existe
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                // Connexion réussie
+                const btn = e.target.querySelector('.btn-submit');
+                btn.classList.add('loading');
+                btn.querySelector('span').textContent = translations[currentLanguage].btn_login + '...';
+                
+                setTimeout(() => {
+                    // Sauvegarder la session
+                    localStorage.setItem('boutique_session', JSON.stringify({
+                        username: user.username,
+                        email: user.email,
+                        loginTime: new Date().toISOString()
+                    }));
+                    
+                    // Afficher l'animation de succès
+                    document.getElementById('successAnimation').classList.add('active');
+                    
+                    // Rediriger vers le tableau de bord
+                    setTimeout(() => {
+                        window.location.href = 'tableau.html';
+                    }, 1500);
+                }, 1000);
+            } else {
+                afficherMessage(translations[currentLanguage].error_login, 'error');
+            }
+        });
+
+        // Formulaire d'inscription
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const passwordConfirm = document.getElementById('signupPasswordConfirm').value;
+            const acceptTerms = document.getElementById('acceptTerms').checked;
+            
+            // Validations
+            if (username.length < 3) {
+                afficherMessage(translations[currentLanguage].error_username_length, 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                afficherMessage(translations[currentLanguage].error_password_length, 'error');
+                return;
+            }
+            
+            if (password !== passwordConfirm) {
+                afficherMessage(translations[currentLanguage].error_password_mismatch, 'error');
+                return;
+            }
+            
+            if (!acceptTerms) {
+                afficherMessage(translations[currentLanguage].error_terms, 'error');
+                return;
+            }
+            
+            // Récupérer les utilisateurs existants
+            const users = JSON.parse(localStorage.getItem('boutique_users') || '[]');
+            
+            // Vérifier si l'utilisateur existe déjà
+            if (users.some(u => u.username === username)) {
+                afficherMessage(translations[currentLanguage].error_username_exists, 'error');
+                return;
+            }
+            
+            if (users.some(u => u.email === email)) {
+                afficherMessage(translations[currentLanguage].error_email_exists, 'error');
+                return;
+            }
+            
+            // Créer le nouvel utilisateur
+            const newUser = {
+                username,
+                email,
+                password,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('boutique_users', JSON.stringify(users));
+            
+            const btn = e.target.querySelector('.btn-submit');
+            btn.classList.add('loading');
+            btn.querySelector('span').textContent = translations[currentLanguage].btn_signup + '...';
+            
+            setTimeout(() => {
+                afficherMessage(translations[currentLanguage].success_signup, 'success');
+                
+                // Réinitialiser le formulaire
+                e.target.reset();
+                btn.classList.remove('loading');
+                btn.querySelector('span').textContent = translations[currentLanguage].btn_signup;
+                
+                // Basculer vers l'onglet connexion
+                setTimeout(() => {
+                    document.querySelector('.tab[data-tab="login"]').click();
+                    document.getElementById('loginUsername').value = username;
+                }, 2000);
+            }, 1000);
+        });
+
+        // Vérifier si l'utilisateur est déjà connecté
+        const session = localStorage.getItem('boutique_session');
+        if (session) {
+            const sessionData = JSON.parse(session);
+            const loginTime = new Date(sessionData.loginTime);
+            const now = new Date();
+            const hoursSinceLogin = (now - loginTime) / (1000 * 60 * 60);
+            
+            // Si la session a moins de 24h, rediriger directement
+            if (hoursSinceLogin < 24) {
+                document.getElementById('successAnimation').classList.add('active');
+                setTimeout(() => {
+                    window.location.href = 'tableau.html';
+                }, 1000);
+            }
+        }
+
+        console.log('%c👗 Ma Boutique Élégante', 'color: #C77DFF; font-size: 24px; font-weight: bold;');
+        console.log('%cPage de connexion multilingue prête !', 'color: #F3D1F4; font-size: 14px;');
+        console.log('%c🌐 Langues disponibles : FR, EN, ES, DE', 'color: #B983FF; font-size: 12px;');
+    </script>
+</body>
+</html>

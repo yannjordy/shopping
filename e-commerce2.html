@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Boutique Élégante - Shopping en ligne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --primary-color: #C77DFF;
+            --secondary-color: #F3D1F4;
+            --accent-color: #B983FF;
+            --bg-general: #F8F7FB;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --white: #FFFFFF;
+            --gradient-purple-pink: linear-gradient(135deg, #C77DFF 0%, #F3D1F4 100%);
+            --shadow-light: 0 4px 15px rgba(199, 125, 255, 0.1);
+            --shadow-medium: 0 8px 25px rgba(199, 125, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-general);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-light);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: var(--gradient-purple-pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-purple-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: var(--gradient-purple-pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+
+        .cart-btn:active {
+            transform: scale(0.95);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #f44336;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 2px solid white;
+        }
+
+        /* Hero Banner */
+        .hero {
+            margin-top: 72px;
+            background: var(--gradient-purple-pink);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* Search & Filters */
+        .filters-container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid rgba(199, 125, 255, 0.2);
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(199, 125, 255, 0.15);
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filter-chips::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid rgba(199, 125, 255, 0.2);
+            border-radius: 25px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .chip.active {
+            background: var(--gradient-purple-pink);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Products Grid */
+        .products-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:active {
+            transform: scale(0.98);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--bg-general);
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .product-stock {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: var(--gradient-purple-pink);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:active {
+            transform: scale(0.95);
+        }
+
+        .add-to-cart-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Modal Produit */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            margin: 20px 0;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 20px;
+            border-bottom: 2px solid var(--bg-general);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .modal-close {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .modal-images-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .modal-desc-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .qty-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        /* Panier Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            overflow-y: auto;
+        }
+
+        .cart-modal.active {
+            display: block;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .cart-header {
+            position: sticky;
+            top: 0;
+            background: var(--gradient-purple-pink);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-general);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .mini-qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cart-remove {
+            color: #f44336;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-summary {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 20px;
+            border-top: 2px solid var(--bg-general);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--gradient-purple-pink);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -4px 15px rgba(199, 125, 255, 0.15);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+
+        .nav-item-icon {
+            font-size: 1.3rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .payment-form-container {
+            padding: 20px 0;
+        }
+
+        .payment-header-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .payment-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .payment-header-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .payment-header-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .payment-amount-display {
+            background: var(--gradient-purple-pink);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .payment-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .payment-security-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 12px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .payment-security-info strong {
+            color: #4CAF50;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .payment-security-info p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .payment-instructions {
+            margin: 16px 0;
+        }
+
+        .api-integration-zone {
+            background: rgba(33, 150, 243, 0.05);
+            border: 2px dashed rgba(33, 150, 243, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .payment-submit-btn {
+            width: 100%;
+            background: var(--gradient-purple-pink);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .payment-submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .payment-submit-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 600px) {
+            .payment-amount {
+                font-size: 1.4rem;
+            }
+
+            .payment-header-info h3 {
+                font-size: 1.3rem;
+            }
+
+            .payment-icon {
+                font-size: 3rem;
+            }
+        }
+
+        /* Modal Messagerie */
+        .messaging-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            overflow-y: auto;
+        }
+
+        .messaging-modal.active {
+            display: block;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .messaging-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .messaging-header {
+            background: var(--gradient-purple-pink);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .messaging-header h2 {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .messaging-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .contact-choice {
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            overflow-y: auto;
+        }
+
+        .choice-title {
+            text-align: center;
+        }
+
+        .choice-icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+
+        .choice-title h3 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .choice-title p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .choice-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .choice-btn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            border: 2px solid rgba(199, 125, 255, 0.2);
+            border-radius: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--primary-color);
+        }
+
+        .whatsapp-btn {
+            border-color: rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            border-color: #25D366;
+            background: rgba(37, 211, 102, 0.05);
+        }
+
+        .whatsapp-btn .btn-icon {
+            font-size: 2.5rem;
+        }
+
+        .chat-btn .btn-icon {
+            font-size: 2.5rem;
+        }
+
+        .btn-content {
+            flex: 1;
+        }
+
+        .btn-content h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .btn-content p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .btn-arrow {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .contact-info {
+            background: var(--bg-general);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin: 8px 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-info strong {
+            color: var(--primary-color);
+        }
+
+        .chat-interface {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .back-btn {
+            padding: 12px 20px;
+            border: none;
+            background: rgba(199, 125, 255, 0.1);
+            color: var(--primary-color);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(199, 125, 255, 0.2);
+        }
+
+        .chat-messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--bg-general);
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .welcome-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .welcome-message h3 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .client-message-bubble {
+            background: var(--gradient-purple-pink);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 16px 16px 4px 16px;
+            margin-bottom: 12px;
+            max-width: 80%;
+            margin-left: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .admin-message-bubble {
+            background: white;
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 16px 16px 16px 4px;
+            margin-bottom: 12px;
+            max-width: 80%;
+            margin-right: auto;
+            box-shadow: var(--shadow-light);
+            animation: slideUp 0.3s ease;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .messaging-input-area {
+            padding: 20px;
+            border-top: 2px solid var(--bg-general);
+            background: white;
+        }
+
+        .client-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(199, 125, 255, 0.2);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .client-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(199, 125, 255, 0.15);
+        }
+
+        .client-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(199, 125, 255, 0.2);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            resize: none;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .client-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(199, 125, 255, 0.15);
+        }
+
+        .send-message-btn {
+            width: 100%;
+            background: var(--gradient-purple-pink);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-message-btn:active {
+            transform: scale(0.98);
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 6px;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 16px 16px 16px 4px;
+            width: fit-content;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 12px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-status {
+            text-align: center;
+            padding: 8px;
+            background: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(199, 125, 255, 0.3);
+            border-left: 4px solid #4CAF50;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .cart-modal,
+            .messaging-modal {
+                max-width: 100%;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon" id="logoIcon">
+                    <span id="logoEmoji">👗</span>
+                    <img id="logoImage" style="display: none;" alt="Logo">
+                </div>
+                <span id="shopName">Ma Boutique</span>
+            </div>
+            <div class="header-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒 Panier
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero" id="heroBanner">
+        <h1 class="hero-title">✨ Collection Élégante</h1>
+        <p class="hero-subtitle" id="heroSubtitle">Découvrez nos produits tendance</p>
+    </section>
+
+    <!-- Filters -->
+    <div class="filters-container">
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Rechercher un produit...">
+        
+        <div class="filter-chips">
+            <div class="chip active" data-category="" onclick="filterByCategory('')">Tous</div>
+            <div class="chip" data-category="robes" onclick="filterByCategory('robes')">Robes</div>
+            <div class="chip" data-category="hauts" onclick="filterByCategory('hauts')">Hauts</div>
+            <div class="chip" data-category="pantalons" onclick="filterByCategory('pantalons')">Pantalons</div>
+            <div class="chip" data-category="accessoires" onclick="filterByCategory('accessoires')">Accessoires</div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <h2 class="section-title" id="sectionTitle">Tous nos produits</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Modal Produit -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Détails</h2>
+                <button class="modal-close" onclick="closeProductModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Panier Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>🛒 Mon Panier</h2>
+            <button class="modal-close" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary" id="cartSummary"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-item active">
+            <span class="nav-item-icon">🏠</span>
+            <span>Accueil</span>
+        </div>
+        <div class="nav-item" onclick="document.getElementById('searchBox').focus()">
+            <span class="nav-item-icon">🔍</span>
+            <span>Recherche</span>
+        </div>
+        <div class="nav-item" onclick="toggleCart()">
+            <span class="nav-item-icon">🛒</span>
+            <span>Panier</span>
+        </div>
+        <div class="nav-item" onclick="toggleMessaging()">
+            <span class="nav-item-icon">💬</span>
+            <span>Message</span>
+        </div>
+        <div class="nav-item">
+            <span class="nav-item-icon">👤</span>
+            <span>Compte</span>
+        </div>
+    </nav>
+
+    <!-- Modal Messagerie -->
+    <div class="messaging-modal" id="messagingModal">
+        <div class="messaging-content">
+            <div class="messaging-header">
+                <h2>💬 Nous contacter</h2>
+                <button class="modal-close" onclick="toggleMessaging()">×</button>
+            </div>
+            <div class="messaging-body">
+                <div class="contact-choice" id="contactChoice">
+                    <div class="choice-title">
+                        <div class="choice-icon">🗨️</div>
+                        <h3>Choisissez votre méthode de contact</h3>
+                        <p>Comment préférez-vous nous contacter ?</p>
+                    </div>
+                    
+                    <div class="choice-buttons">
+                        <button class="choice-btn whatsapp-btn" onclick="contacterWhatsApp()">
+                            <div class="btn-icon">📱</div>
+                            <div class="btn-content">
+                                <h4>WhatsApp</h4>
+                                <p>Réponse rapide et directe</p>
+                            </div>
+                            <div class="btn-arrow">→</div>
+                        </button>
+                        
+                        <button class="choice-btn chat-btn" onclick="ouvrirChatInterne()">
+                            <div class="btn-icon">💬</div>
+                            <div class="btn-content">
+                                <h4>Chat en ligne</h4>
+                                <p>Messagerie intégrée</p>
+                            </div>
+                            <div class="btn-arrow">→</div>
+                        </button>
+                    </div>
+
+                    <div class="contact-info">
+                        <p id="contactPhone">📞 Appelez-nous : <strong>+237 6XX XXX XXX</strong></p>
+                        <p id="contactEmail">📧 Email : <strong>contact@boutique.com</strong></p>
+                        <p>⏰ Disponibles : Lun-Sam, 9h-19h</p>
+                    </div>
+                </div>
+
+                <div class="chat-interface" id="chatInterface" style="display: none;">
+                    <button class="back-btn" onclick="retourChoixContact()">
+                        ← Retour
+                    </button>
+                    <div class="chat-messages-area" id="chatMessagesArea">
+                        <div class="welcome-message">
+                            <div class="welcome-icon">👋</div>
+                            <h3>Bienvenue !</h3>
+                            <p>Posez-nous vos questions, nous sommes là pour vous aider</p>
+                        </div>
+                    </div>
+                    <div class="messaging-input-area">
+                        <input type="text" id="clientName" placeholder="Votre nom" class="client-input">
+                        <textarea id="clientMessage" placeholder="Votre message..." class="client-textarea" rows="3"></textarea>
+                        <button class="send-message-btn" onclick="envoyerMessageClient()">
+                            📤 Envoyer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // ==================== SCRIPT JAVASCRIPT CORRIGÉ POUR e-commerce2.html - PARTIE 1/2 ====================
+
+// ==================== CONFIGURATION SUPABASE ====================
+const SUPABASE_URL = 'https://xjckbqbqxcwzcrlmuvzf.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhqY2ticWJxeGN3emNybG11dnpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA1MTk1MzMsImV4cCI6MjA3NjA5NTUzM30.AMzAUwtjFt7Rvof5r2enMyYIYToc1wNWWEjvZqK_YXM';
+
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// ==================== VARIABLES GLOBALES ====================
+let produits = [];
+let panier = [];
+let filteredProduits = [];
+let currentCategory = '';
+let parametres = {};
+let conversationClient = [];
+let clientName = getClientName();
+let messagePollingInterval = null;
+const whatsappNumber = '+237654758106';
+
+// ==================== CHARGEMENT INITIAL ====================
+document.addEventListener('DOMContentLoaded', async () => {
+    console.log('🔄 Chargement de l\'application...');
+    
+    await verifierConnexionSupabase();
+    await chargerParametres();
+    await chargerProduits();
+    await chargerPanier();
+    await chargerConversationClient();
+    
+    initEventListeners();
+    
+    console.log('✅ Site e-commerce chargé !');
+    console.log(`📦 ${produits.length} produits disponibles`);
+    console.log(`🛒 ${panier.length} article(s) dans le panier`);
+});
+
+// ==================== VÉRIFICATION CONNEXION ====================
+async function verifierConnexionSupabase() {
+    try {
+        const { error } = await supabase
+            .from('conversations')
+            .select('count')
+            .limit(1);
+        
+        if (error && error.code === '42P01') {
+            console.warn('⚠️ Table conversations non trouvée. Créez-la dans Supabase.');
+            afficherNotification('⚠️ Messagerie indisponible - Table manquante', 'warning');
+        } else if (error) {
+            throw error;
+        } else {
+            console.log('✅ Connexion Supabase OK');
+        }
+    } catch (error) {
+        console.error('❌ Erreur connexion Supabase:', error);
+        afficherNotification('⚠️ Connexion à la base de données limitée', 'warning');
+    }
+}
+
+// ==================== CHARGEMENT DES PARAMÈTRES ====================
+async function chargerParametres() {
+    try {
+        const { data, error } = await supabase
+            .from('parametres_boutique')
+            .select('*')
+            .single();
+
+        if (error && error.code !== 'PGRST116') throw error;
+
+        if (data && data.config) {
+            parametres = data.config;
+        } else {
+            parametres = {
+                general: {
+                    nom: 'Ma Boutique Élégante',
+                    description: 'Une boutique de vêtements féminins élégants et tendance',
+                    email: 'contact@boutique.com',
+                    telephone: '+237 6 XX XX XX XX',
+                    adresse: 'Douala, Cameroun'
+                },
+                apparence: {
+                    couleurPrimaire: '#C77DFF',
+                    couleurSecondaire: '#F3D1F4',
+                    logo: ''
+                },
+                paiement: {
+                    carteBancaire: true,
+                    mobileMoney: true,
+                    paiementLivraison: true,
+                    devise: 'FCFA'
+                },
+                livraison: {
+                    fraisDouala: 1000,
+                    fraisAutres: 2500,
+                    delai: '2-5 jours ouvrables',
+                    livraisonGratuite: false,
+                    montantMinimum: 50000
+                }
+            };
+        }
+        
+        localStorage.setItem('parametres_boutique', JSON.stringify(parametres));
+        appliquerParametres();
+        console.log('✅ Paramètres chargés');
+    } catch (error) {
+        console.error('❌ Erreur chargement paramètres:', error);
+    }
+}
+
+// ==================== APPLICATION DES PARAMÈTRES ====================
+function appliquerParametres() {
+    const shopNameEl = document.getElementById('shopName');
+    if (shopNameEl && parametres.general?.nom) {
+        shopNameEl.textContent = parametres.general.nom;
+        document.title = `${parametres.general.nom} - Shopping en ligne`;
+    }
+
+    const heroSubtitle = document.getElementById('heroSubtitle');
+    if (heroSubtitle && parametres.general?.description) {
+        heroSubtitle.textContent = parametres.general.description;
+    }
+
+    const logoImage = document.getElementById('logoImage');
+    const logoEmoji = document.getElementById('logoEmoji');
+    const logoIcon = document.getElementById('logoIcon');
+    
+    if (logoImage && logoEmoji && logoIcon) {
+        if (parametres.apparence?.logo && parametres.apparence.logo.trim() !== '') {
+            logoImage.src = parametres.apparence.logo;
+            logoImage.style.display = 'block';
+            logoEmoji.style.display = 'none';
+            logoIcon.style.background = 'transparent';
+        } else {
+            logoImage.style.display = 'none';
+            logoEmoji.style.display = 'block';
+            logoIcon.style.background = 'var(--gradient-purple-pink)';
+        }
+    }
+
+    if (parametres.apparence?.couleurPrimaire) {
+        document.documentElement.style.setProperty('--primary-color', parametres.apparence.couleurPrimaire);
+        
+        const couleurSecondaire = parametres.apparence.couleurSecondaire || lightenColor(parametres.apparence.couleurPrimaire, 30);
+        const gradient = `linear-gradient(135deg, ${parametres.apparence.couleurPrimaire} 0%, ${couleurSecondaire} 100%)`;
+        document.documentElement.style.setProperty('--gradient-purple-pink', gradient);
+    }
+
+    if (parametres.apparence?.couleurSecondaire) {
+        document.documentElement.style.setProperty('--secondary-color', parametres.apparence.couleurSecondaire);
+    }
+
+    const contactPhone = document.getElementById('contactPhone');
+    if (contactPhone && parametres.general?.telephone) {
+        contactPhone.innerHTML = `📞 Appelez-nous : <strong>${parametres.general.telephone}</strong>`;
+    }
+
+    const contactEmail = document.getElementById('contactEmail');
+    if (contactEmail && parametres.general?.email) {
+        contactEmail.innerHTML = `📧 Email : <strong>${parametres.general.email}</strong>`;
+    }
+}
+
+function lightenColor(color, percent) {
+    const num = parseInt(color.replace("#", ""), 16);
+    const amt = Math.round(2.55 * percent);
+    const R = (num >> 16) + amt;
+    const G = (num >> 8 & 0x00FF) + amt;
+    const B = (num & 0x0000FF) + amt;
+    return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+        (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+        (B < 255 ? B < 1 ? 0 : B : 255))
+        .toString(16).slice(1);
+}
+
+// ==================== CHARGEMENT DES PRODUITS ====================
+async function chargerProduits() {
+    try {
+        const { data, error } = await supabase
+            .from('produits')
+            .select('*')
+            .eq('statut', 'published')
+            .gt('stock', 0)
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        produits = (data || []).map(p => ({
+            id: p.id,
+            nom: p.nom,
+            description: p.description,
+            prix: p.prix,
+            stock: p.stock,
+            categorie: p.categorie,
+            statut: p.statut,
+            mainImage: p.main_image,
+            descriptionImages: p.description_images || [],
+            dateCreation: p.created_at
+        }));
+
+        filteredProduits = [...produits];
+        afficherProduits();
+        console.log(`✅ ${produits.length} produit(s) chargé(s)`);
+    } catch (error) {
+        console.error('❌ Erreur chargement produits:', error);
+        afficherNotification('❌ Erreur de chargement des produits', 'error');
+    }
+}
+
+// ==================== AFFICHAGE DES PRODUITS ====================
+function afficherProduits() {
+    const grid = document.getElementById('productsGrid');
+    if (!grid) return;
+    
+    if (filteredProduits.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+                <div class="empty-icon">🛍️</div>
+                <h3>Aucun produit trouvé</h3>
+                <p>Modifiez vos critères de recherche</p>
+            </div>
+        `;
+        return;
+    }
+
+    const devise = parametres.paiement?.devise || 'FCFA';
+
+    grid.innerHTML = filteredProduits.map((produit, index) => `
+        <div class="product-card" onclick="viewProduct(${produit.id})" style="animation-delay: ${index * 0.1}s;">
+            <img src="${produit.mainImage || 'https://via.placeholder.com/300'}" 
+                 alt="${produit.nom}" 
+                 class="product-image"
+                 onerror="this.src='https://via.placeholder.com/300?text=Image+non+disponible'">
+            <div class="product-info">
+                <div class="product-name">${produit.nom}</div>
+                <div class="product-price">${produit.prix.toLocaleString('fr-FR')} ${devise}</div>
+                <div class="product-stock">Stock: ${produit.stock}</div>
+                <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(${produit.id})">
+                    🛒 Ajouter au panier
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ==================== FILTRAGE DES PRODUITS ====================
+function filterByCategory(category) {
+    currentCategory = category;
+    
+    document.querySelectorAll('.chip').forEach(chip => {
+        chip.classList.remove('active');
+        if (chip.dataset.category === category) {
+            chip.classList.add('active');
+        }
+    });
+
+    applyFilters();
+}
+
+function applyFilters() {
+    const searchBox = document.getElementById('searchBox');
+    const searchTerm = searchBox ? searchBox.value.toLowerCase() : '';
+
+    filteredProduits = produits.filter(produit => {
+        const matchCategory = !currentCategory || produit.categorie === currentCategory;
+        const matchSearch = produit.nom.toLowerCase().includes(searchTerm) || 
+                           produit.description.toLowerCase().includes(searchTerm);
+        return matchCategory && matchSearch;
+    });
+
+    const categoryNames = {
+        '': 'Tous nos produits',
+        'robes': 'Robes',
+        'hauts': 'Hauts',
+        'pantalons': 'Pantalons',
+        'accessoires': 'Accessoires'
+    };
+
+    const sectionTitle = document.getElementById('sectionTitle');
+    if (sectionTitle) {
+        sectionTitle.textContent = searchTerm ? `Résultats pour "${searchTerm}"` : categoryNames[currentCategory];
+    }
+
+    afficherProduits();
+}
+
+// ==================== MODAL PRODUIT ====================
+function viewProduct(id) {
+    const produit = produits.find(p => p.id === id);
+    if (!produit) return;
+
+    const modal = document.getElementById('productModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    
+    if (!modal || !modalTitle || !modalBody) return;
+
+    const devise = parametres.paiement?.devise || 'FCFA';
+
+    modalTitle.textContent = produit.nom;
+
+    const descImages = produit.descriptionImages || [];
+    const descImagesHtml = descImages.filter(img => img).length > 0
+        ? `<div class="modal-images-grid">
+            ${descImages.filter(img => img).map(img => 
+                `<img src="${img}" class="modal-desc-image" alt="Description" onerror="this.style.display='none'">`
+            ).join('')}
+           </div>`
+        : '';
+
+    modalBody.innerHTML = `
+        <img src="${produit.mainImage || 'https://via.placeholder.com/400'}" 
+             class="modal-image" 
+             alt="${produit.nom}" 
+             onerror="this.src='https://via.placeholder.com/400?text=Image+non+disponible'">
+        ${descImagesHtml}
+        <h3 style="margin-bottom: 12px;">Description</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.8;">
+            ${produit.description}
+        </p>
+        <div style="background: var(--bg-general); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+            <div style="font-size: 2rem; font-weight: 700; color: var(--primary-color); text-align: center;">
+                ${produit.prix.toLocaleString('fr-FR')} ${devise}
+            </div>
+        </div>
+        <div class="quantity-selector">
+            <button class="qty-btn" onclick="changeQty(-1, ${produit.id})">−</button>
+            <div class="qty-value" id="qty-${produit.id}">1</div>
+            <button class="qty-btn" onclick="changeQty(1, ${produit.id})">+</button>
+        </div>
+        <button class="add-to-cart-btn" style="width: 100%; padding: 16px; font-size: 1.1rem;" 
+                onclick="addToCartFromModal(${produit.id})">
+            🛒 Ajouter au panier
+        </button>
+    `;
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeProductModal() {
+    const modal = document.getElementById('productModal');
+    if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+}
+
+function changeQty(delta, productId) {
+    const qtyEl = document.getElementById(`qty-${productId}`);
+    if (!qtyEl) return;
+    
+    const produit = produits.find(p => p.id === productId);
+    let qty = parseInt(qtyEl.textContent);
+    qty = Math.max(1, Math.min(qty + delta, produit ? produit.stock : 10));
+    qtyEl.textContent = qty;
+}
+
+function addToCartFromModal(id) {
+    const qtyEl = document.getElementById(`qty-${id}`);
+    const qty = qtyEl ? parseInt(qtyEl.textContent) : 1;
+    addToCart(id, qty);
+    closeProductModal();
+}
+
+// ==================== GESTION DU PANIER ====================
+async function chargerPanier() {
+    try {
+        const sessionId = getOrCreateSessionId();
+        
+        const { data, error } = await supabase
+            .from('paniers')
+            .select('*')
+            .eq('session_id', sessionId)
+            .single();
+
+        if (error && error.code !== 'PGRST116') throw error;
+
+        if (data) {
+            panier = data.items || [];
+        }
+        updateCartBadge();
+    } catch (error) {
+        console.error('❌ Erreur chargement panier:', error);
+        panier = [];
+        updateCartBadge();
+    }
+}
+
+async function sauvegarderPanier() {
+    try {
+        const sessionId = getOrCreateSessionId();
+        
+        const { error } = await supabase
+            .from('paniers')
+            .upsert({
+                session_id: sessionId,
+                items: panier,
+                updated_at: new Date().toISOString()
+            });
+
+        if (error) throw error;
+        
+        updateCartBadge();
+    } catch (error) {
+        console.error('❌ Erreur sauvegarde panier:', error);
+    }
+}
+
+async function addToCart(id, quantity = 1) {
+    const produit = produits.find(p => p.id === id);
+    if (!produit) return;
+
+    const existingItem = panier.find(item => item.id === id);
+
+    if (existingItem) {
+        existingItem.quantite = Math.min(existingItem.quantite + quantity, produit.stock);
+    } else {
+        panier.push({
+            id: produit.id,
+            nom: produit.nom,
+            prix: produit.prix,
+            image: produit.mainImage,
+            quantite: quantity,
+            stockMax: produit.stock
+        });
+    }
+
+    await sauvegarderPanier();
+    afficherNotification('✅ Ajouté au panier !');
+    afficherPanier();
+}
+
+// À suivre dans la partie 2...
+// ==================== SCRIPT JAVASCRIPT CORRIGÉ POUR e-commerce2.html - PARTIE 2/2 ====================
+// Suite de la partie 1...
+
+function afficherPanier() {
+    const cartItems = document.getElementById('cartItems');
+    const cartSummary = document.getElementById('cartSummary');
+    
+    if (!cartItems || !cartSummary) return;
+
+    const devise = parametres.paiement?.devise || 'FCFA';
+
+    if (panier.length === 0) {
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <h3>Votre panier est vide</h3>
+                <p>Ajoutez des produits pour commencer</p>
+            </div>
+        `;
+        cartSummary.innerHTML = '';
+        return;
+    }
+
+    cartItems.innerHTML = panier.map(item => `
+        <div class="cart-item">
+            <img src="${item.image}" class="cart-item-image" alt="${item.nom}" 
+                 onerror="this.src='https://via.placeholder.com/80?text=Img'">
+            <div class="cart-item-info">
+                <div class="cart-item-name">${item.nom}</div>
+                <div class="cart-item-price">${item.prix.toLocaleString('fr-FR')} ${devise}</div>
+                <div class="cart-item-qty">
+                    <button class="mini-qty-btn" onclick="updateCartQty(${item.id}, -1)">−</button>
+                    <span>${item.quantite}</span>
+                    <button class="mini-qty-btn" onclick="updateCartQty(${item.id}, 1)">+</button>
+                </div>
+            </div>
+            <button class="cart-remove" onclick="removeFromCart(${item.id})">🗑️</button>
+        </div>
+    `).join('');
+
+    const total = panier.reduce((sum, item) => sum + (item.prix * item.quantite), 0);
+
+    cartSummary.innerHTML = `
+        <div class="cart-total">
+            <span>Total</span>
+            <span>${total.toLocaleString('fr-FR')} ${devise}</span>
+        </div>
+        <button class="checkout-btn" onclick="commander()">
+            Commander maintenant
+        </button>
+    `;
+}
+
+async function updateCartQty(id, delta) {
+    const item = panier.find(i => i.id === id);
+    if (!item) return;
+
+    item.quantite = Math.max(1, Math.min(item.quantite + delta, item.stockMax));
+    await sauvegarderPanier();
+    afficherPanier();
+}
+
+async function removeFromCart(id) {
+    panier = panier.filter(item => item.id !== id);
+    await sauvegarderPanier();
+    afficherPanier();
+}
+
+function toggleCart() {
+    const cartModal = document.getElementById('cartModal');
+    if (cartModal) {
+        cartModal.classList.toggle('active');
+        afficherPanier();
+    }
+}
+
+function updateCartBadge() {
+    const totalItems = panier.reduce((sum, item) => sum + item.quantite, 0);
+    const badge = document.getElementById('cartBadge');
+    if (badge) {
+        badge.textContent = totalItems;
+    }
+}
+
+// ==================== COMMANDE ET PAIEMENT ====================
+function commander() {
+    if (panier.length === 0) {
+        afficherNotification('⚠️ Votre panier est vide', 'warning');
+        return;
+    }
+    afficherFormulaireClient();
+}
+
+function afficherFormulaireClient() {
+    const modal = document.getElementById('productModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    
+    if (!modal || !modalTitle || !modalBody) return;
+
+    modalTitle.textContent = '📋 Informations de livraison';
+
+    const clientSauvegarde = JSON.parse(sessionStorage.getItem('client_info') || '{}');
+
+    modalBody.innerHTML = `
+        <form id="checkoutForm" style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="form-group animated-form-field" style="animation-delay: 0.1s;">
+                <label class="form-label">👤 Nom complet *</label>
+                <input type="text" 
+                       class="form-input" 
+                       id="clientNom" 
+                       value="${clientSauvegarde.nom || ''}"
+                       placeholder="Jean Dupont"
+                       required>
+            </div>
+
+            <div class="form-group animated-form-field" style="animation-delay: 0.2s;">
+                <label class="form-label">📧 Email *</label>
+                <input type="email" 
+                       class="form-input" 
+                       id="clientEmail"
+                       value="${clientSauvegarde.email || ''}" 
+                       placeholder="email@exemple.com"
+                       required>
+            </div>
+
+            <div class="form-group animated-form-field" style="animation-delay: 0.3s;">
+                <label class="form-label">📱 Téléphone *</label>
+                <input type="tel" 
+                       class="form-input" 
+                       id="clientTel"
+                       value="${clientSauvegarde.tel || ''}" 
+                       placeholder="+237 6XX XXX XXX"
+                       required>
+            </div>
+
+            <div class="form-group animated-form-field" style="animation-delay: 0.4s;">
+                <label class="form-label">🏙️ Ville *</label>
+                <select class="form-input" id="clientVille" required>
+                    <option value="">Sélectionnez une ville</option>
+                    <option value="Douala" ${clientSauvegarde.ville === 'Douala' ? 'selected' : ''}>Douala</option>
+                    <option value="Yaoundé" ${clientSauvegarde.ville === 'Yaoundé' ? 'selected' : ''}>Yaoundé</option>
+                    <option value="Bafoussam" ${clientSauvegarde.ville === 'Bafoussam' ? 'selected' : ''}>Bafoussam</option>
+                    <option value="Bamenda" ${clientSauvegarde.ville === 'Bamenda' ? 'selected' : ''}>Bamenda</option>
+                    <option value="Garoua" ${clientSauvegarde.ville === 'Garoua' ? 'selected' : ''}>Garoua</option>
+                    <option value="Autre" ${clientSauvegarde.ville === 'Autre' ? 'selected' : ''}>Autre ville</option>
+                </select>
+            </div>
+
+            <div class="form-group animated-form-field" style="animation-delay: 0.5s;">
+                <label class="form-label">🏠 Adresse de livraison *</label>
+                <textarea class="form-input" 
+                          id="clientAdresse" 
+                          rows="3" 
+                          placeholder="Quartier, rue, référence..."
+                          required>${clientSauvegarde.adresse || ''}</textarea>
+            </div>
+
+            <div class="form-group animated-form-field" style="animation-delay: 0.6s;">
+                <label class="form-label">💬 Commentaire (optionnel)</label>
+                <textarea class="form-input" 
+                          id="clientCommentaire" 
+                          rows="2" 
+                          placeholder="Instructions spéciales pour la livraison...">${clientSauvegarde.commentaire || ''}</textarea>
+            </div>
+
+            <button type="submit" class="add-to-cart-btn animated-form-field" style="width: 100%; padding: 16px; font-size: 1.1rem; animation-delay: 0.7s;">
+                ✅ Passer la commande
+            </button>
+        </form>
+
+        <style>
+            @keyframes slideUpForm {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes focusGlow {
+                0%, 100% {
+                    box-shadow: 0 0 0 3px rgba(199, 125, 255, 0);
+                }
+                50% {
+                    box-shadow: 0 0 0 3px rgba(199, 125, 255, 0.3);
+                }
+            }
+
+            .animated-form-field {
+                animation: slideUpForm 0.6s ease-out both;
+            }
+
+            .form-group {
+                position: relative;
+            }
+
+            .form-label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+                color: var(--text-primary);
+                font-size: 0.95rem;
+                transition: color 0.3s ease;
+            }
+
+            .form-input {
+                width: 100%;
+                padding: 14px 16px;
+                border: 2px solid #E0E0E0;
+                border-radius: 12px;
+                font-size: 1rem;
+                font-family: 'Poppins', sans-serif;
+                transition: all 0.3s ease;
+                background: white;
+            }
+
+            .form-input:focus {
+                outline: none;
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 3px rgba(199, 125, 255, 0.1);
+                transform: translateY(-2px);
+            }
+
+            .form-input:hover {
+                border-color: var(--primary-color);
+            }
+
+            .form-input:valid:not(:placeholder-shown) {
+                border-color: #4CAF50;
+                background: linear-gradient(to right, white 98%, #4CAF50 98%);
+            }
+
+            .form-input:invalid:not(:placeholder-shown):not(:focus) {
+                border-color: #f44336;
+            }
+
+            select.form-input {
+                cursor: pointer;
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23C77DFF' d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 12px center;
+                padding-right: 40px;
+            }
+
+            textarea.form-input {
+                resize: vertical;
+                min-height: 80px;
+            }
+
+            .add-to-cart-btn {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .add-to-cart-btn::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                transition: width 0.6s, height 0.6s;
+            }
+
+            .add-to-cart-btn:hover::before {
+                width: 300px;
+                height: 300px;
+            }
+
+            .add-to-cart-btn:active {
+                transform: scale(0.95);
+            }
+        </style>
+    `;
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    const form = document.getElementById('checkoutForm');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            traiterCommande();
+        });
+
+        // Ajouter les animations de focus
+        const inputs = form.querySelectorAll('.form-input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.querySelector('.form-label').style.color = 'var(--primary-color)';
+            });
+
+            input.addEventListener('blur', function() {
+                this.parentElement.querySelector('.form-label').style.color = 'var(--text-primary)';
+            });
+        });
+    }
+}
+
+function traiterCommande() {
+    const nom = document.getElementById('clientNom')?.value.trim();
+    const email = document.getElementById('clientEmail')?.value.trim();
+    const tel = document.getElementById('clientTel')?.value.trim();
+    const ville = document.getElementById('clientVille')?.value;
+    const adresse = document.getElementById('clientAdresse')?.value.trim();
+    const commentaire = document.getElementById('clientCommentaire')?.value.trim();
+
+    if (!nom || !email || !tel || !ville || !adresse) {
+        afficherNotification('⚠️ Veuillez remplir tous les champs obligatoires', 'warning');
+        return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        afficherNotification('⚠️ Email invalide', 'warning');
+        return;
+    }
+
+    const clientInfo = { nom, email, tel, ville, adresse, commentaire };
+    sessionStorage.setItem('client_info', JSON.stringify(clientInfo));
+
+    const sousTotal = panier.reduce((sum, item) => sum + (item.prix * item.quantite), 0);
+    let fraisLivraison = 0;
+
+    if (parametres.livraison?.livraisonGratuite && sousTotal >= (parametres.livraison?.montantMinimum || 50000)) {
+        fraisLivraison = 0;
+    } else {
+        if (ville === 'Douala') {
+            fraisLivraison = parametres.livraison?.fraisDouala || 1000;
+        } else {
+            fraisLivraison = parametres.livraison?.fraisAutres || 2500;
+        }
+    }
+
+    const montantTotal = sousTotal + fraisLivraison;
+
+    const commandeData = {
+        client: clientInfo,
+        produits: panier.map(item => ({
+            id: item.id,
+            nom: item.nom,
+            prix: item.prix,
+            quantite: item.quantite,
+            image: item.image
+        })),
+        ville: ville,
+        adresseLivraison: adresse,
+        commentaire: commentaire,
+        sousTotal: sousTotal,
+        fraisLivraison: fraisLivraison,
+        montantTotal: montantTotal,
+        dateCreation: new Date().toISOString()
+    };
+
+    localStorage.setItem('commande_en_cours', JSON.stringify(commandeData));
+    localStorage.setItem('panier_client', JSON.stringify(panier));
+
+    afficherNotification('✅ Commande préparée ! Redirection vers le paiement...', 'success');
+
+    closeProductModal();
+
+    setTimeout(() => {
+        window.location.href = 'payement.html';
+    }, 1000);
+}
+
+// ==================== MESSAGERIE ====================
+function toggleMessaging() {
+    const modal = document.getElementById('messagingModal');
+    if (!modal) return;
+    
+    const wasActive = modal.classList.contains('active');
+    modal.classList.toggle('active');
+    
+    if (modal.classList.contains('active')) {
+        afficherChoixContact();
+        
+        const chatInterface = document.getElementById('chatInterface');
+        if (chatInterface && chatInterface.style.display !== 'none') {
+            chargerConversationClient();
+            demarrerPollingMessages();
+        }
+    } else {
+        arreterPollingMessages();
+    }
+}
+
+function afficherChoixContact() {
+    const contactChoice = document.getElementById('contactChoice');
+    const chatInterface = document.getElementById('chatInterface');
+    
+    if (contactChoice) contactChoice.style.display = 'block';
+    if (chatInterface) chatInterface.style.display = 'none';
+}
+
+function contacterWhatsApp() {
+    const message = `Bonjour, j'ai une question concernant vos produits`;
+    const url = `https://wa.me/${whatsappNumber.replace(/\+/g, '')}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+    
+    afficherNotification('📱 Ouverture de WhatsApp...', 'success');
+}
+
+function ouvrirChatInterne() {
+    const contactChoice = document.getElementById('contactChoice');
+    const chatInterface = document.getElementById('chatInterface');
+    
+    if (contactChoice) contactChoice.style.display = 'none';
+    if (chatInterface) chatInterface.style.display = 'flex';
+    
+    chargerConversationClient();
+    demarrerPollingMessages();
+    
+    setTimeout(() => {
+        if (!clientName) {
+            const nameInput = document.getElementById('clientName');
+            if (nameInput) nameInput.focus();
+        } else {
+            const messageInput = document.getElementById('clientMessage');
+            if (messageInput) messageInput.focus();
+        }
+    }, 300);
+}
+
+function retourChoixContact() {
+    const contactChoice = document.getElementById('contactChoice');
+    const chatInterface = document.getElementById('chatInterface');
+    
+    if (contactChoice) contactChoice.style.display = 'block';
+    if (chatInterface) chatInterface.style.display = 'none';
+    
+    arreterPollingMessages();
+}
+
+async function envoyerMessageClient() {
+    const nameInput = document.getElementById('clientName');
+    const messageInput = document.getElementById('clientMessage');
+    
+    if (!nameInput || !messageInput) return;
+    
+    const name = nameInput.value.trim();
+    const message = messageInput.value.trim();
+    
+    if (!name) {
+        afficherNotification('⚠️ Veuillez entrer votre nom', 'warning');
+        nameInput.focus();
+        return;
+    }
+    
+    if (!message) {
+        afficherNotification('⚠️ Le message ne peut pas être vide', 'warning');
+        messageInput.focus();
+        return;
+    }
+    
+    if (!clientName || clientName !== name) {
+        clientName = name;
+        setClientName(name);
+        console.log(`✅ Nom client défini: ${clientName}`);
+    }
+    
+    const sendBtn = document.querySelector('.send-message-btn');
+    if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = '⏳ Envoi...';
+    }
+    
+    try {
+        const { data, error } = await supabase
+            .from('conversations')
+            .insert({
+                client_name: clientName,
+                sender: 'client',
+                message: message,
+                read: false
+            })
+            .select()
+            .single();
+        
+        if (error) throw error;
+        
+        messageInput.value = '';
+        
+        conversationClient.push(data);
+        afficherConversation();
+        
+        afficherNotification('✅ Message envoyé !');
+        console.log('✅ Message envoyé avec succès');
+        
+    } catch (error) {
+        console.error('❌ Erreur envoi message:', error);
+        
+        if (error.code === '42P01') {
+            afficherNotification('❌ Table conversations manquante. Veuillez créer la table dans Supabase.', 'error');
+        } else if (error.message && error.message.includes('violates row-level security')) {
+            afficherNotification('❌ Erreur de permissions. Vérifiez les RLS policies.', 'error');
+        } else {
+            afficherNotification('❌ Erreur d\'envoi du message', 'error');
+        }
+    } finally {
+        if (sendBtn) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = '📤 Envoyer';
+        }
+    }
+}
+
+async function chargerConversationClient() {
+    try {
+        if (!clientName) {
+            console.log('⚠️ Pas de nom client défini');
+            afficherConversation();
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from('conversations')
+            .select('*')
+            .eq('client_name', clientName)
+            .order('created_at', { ascending: true });
+
+        if (error && error.code !== 'PGRST116') throw error;
+
+        conversationClient = data || [];
+        afficherConversation();
+        
+        console.log(`✅ ${conversationClient.length} message(s) chargé(s) pour ${clientName}`);
+    } catch (error) {
+        console.error('❌ Erreur chargement conversation:', error);
+        conversationClient = [];
+        afficherConversation();
+    }
+}
+
+function afficherConversation() {
+    const container = document.getElementById('chatMessagesArea');
+    if (!container) return;
+
+    if (conversationClient.length === 0) {
+        container.innerHTML = `
+            <div class="welcome-message">
+                <div class="welcome-icon">👋</div>
+                <h3>Bienvenue !</h3>
+                <p>Posez-nous vos questions, nous sommes là pour vous aider</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = conversationClient.map(msg => {
+        const isClient = msg.sender === 'client';
+        const bubbleClass = isClient ? 'client-message-bubble' : 'admin-message-bubble';
+        return `
+            <div class="${bubbleClass}">
+                ${msg.message}
+                <div class="message-time">
+                    ${new Date(msg.created_at).toLocaleString('fr-FR', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    setTimeout(() => {
+        container.scrollTop = container.scrollHeight;
+    }, 100);
+}
+
+function demarrerPollingMessages() {
+    arreterPollingMessages();
+    
+    messagePollingInterval = setInterval(async () => {
+        if (clientName) {
+            await chargerConversationClient();
+        }
+    }, 3000);
+    
+    console.log('✅ Polling messages démarré (toutes les 3 secondes)');
+}
+
+function arreterPollingMessages() {
+    if (messagePollingInterval) {
+        clearInterval(messagePollingInterval);
+        messagePollingInterval = null;
+        console.log('ℹ️ Polling messages arrêté');
+    }
+}
+
+// ==================== UTILITAIRES ====================
+function getOrCreateSessionId() {
+    let sessionId = sessionStorage.getItem('ecommerce_session_id');
+    if (!sessionId) {
+        sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        sessionStorage.setItem('ecommerce_session_id', sessionId);
+    }
+    return sessionId;
+}
+
+function getClientName() {
+    return sessionStorage.getItem('client_name') || '';
+}
+
+function setClientName(name) {
+    sessionStorage.setItem('client_name', name);
+    clientName = name;
+}
+
+function afficherNotification(message, type = 'success') {
+    const notif = document.createElement('div');
+    notif.className = 'notification';
+    notif.textContent = message;
+
+    const colors = {
+        success: '#4CAF50',
+        warning: '#FF9800',
+        error: '#f44336'
+    };
+
+    notif.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: white;
+        padding: 16px 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        border-left: 4px solid ${colors[type] || colors.success};
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 500;
+    `;
+
+    document.body.appendChild(notif);
+
+    setTimeout(() => {
+        notif.style.animation = 'slideIn 0.3s ease reverse';
+        setTimeout(() => notif.remove(), 300);
+    }, 3000);
+}
+
+// ==================== EVENT LISTENERS ====================
+function initEventListeners() {
+    const searchBox = document.getElementById('searchBox');
+    if (searchBox) {
+        searchBox.addEventListener('input', applyFilters);
+    }
+
+    const productModal = document.getElementById('productModal');
+    if (productModal) {
+        productModal.addEventListener('click', (e) => {
+            if (e.target.id === 'productModal') {
+                closeProductModal();
+            }
+        });
+    }
+
+    const messageInput = document.getElementById('clientMessage');
+    if (messageInput) {
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                envoyerMessageClient();
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeProductModal();
+            
+            const cartModal = document.getElementById('cartModal');
+            if (cartModal && cartModal.classList.contains('active')) {
+                cartModal.classList.remove('active');
+            }
+            
+            const messagingModal = document.getElementById('messagingModal');
+            if (messagingModal && messagingModal.classList.contains('active')) {
+                messagingModal.classList.remove('active');
+                arreterPollingMessages();
+            }
+        }
+
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            searchBox?.focus();
+        }
+    });
+    
+    window.addEventListener('beforeunload', () => {
+        arreterPollingMessages();
+    });
+}
+
+console.log('%c🛍️ E-commerce avec Supabase', 'color: #C77DFF; font-size: 20px; font-weight: bold;');
+console.log('%c✅ Toutes les fonctionnalités activées', 'color: #4CAF50;');
+console.log('%c💬 Chat en ligne et WhatsApp fonctionnels', 'color: #FF9800;');
+console.log('%c🔄 Polling temps réel activé (3 secondes)', 'color: #2196F3;');
+console.log('%c✨ Formulaire avec animations CSS', 'color: #E91E63;');
+</script>
+</body>
+</html>
